@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* =====================
+   Design tokens
+   ===================== */
+@theme {
+  --brand-500: #7c6bff;
+  --brand-glow: 0 10px 24px rgba(124,107,255,.35);
+
+  --radius-18: 18px;
+
+  --elev-1: 0 4px 16px rgba(0,0,0,.08);
+  --elev-2: 0 10px 24px rgba(16,24,40,.10);
+  --elev-3: 0 24px 60px rgba(16,24,40,.18);
+
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+
+  --neutral-50:  #f9fafb;
+  --neutral-100: #f3f4f6;
+  --neutral-200: #e5e7eb;
+  --neutral-300: #d1d5db;
+  --neutral-400: #9ca3af;
+  --neutral-500: #6b7280;
+  --neutral-600: #4b5563;
+  --neutral-700: #374151;
+  --neutral-800: #1f2937;
+  --neutral-900: #111827;
+}
+
+/* ============================================
+   Force permanent light theme inside the widget
+   ============================================ */
+[data-theme="light"], [data-theme="light"] * {
+  color-scheme: light !important;
+}
+
+[data-theme="light"] .chat-panel { background: var(--surface) !important; }
+[data-theme="light"] .chat-content { background: var(--surface-2) !important; }
+
+[data-theme="light"] .card {
+  background: var(--surface) !important;
+  border-color: rgba(0,0,0,.05) !important;
+  box-shadow: var(--elev-2) !important;
+}
+
+[data-theme="light"] .tab {
+  color: var(--neutral-600) !important;
+  background: transparent !important;
+}
+[data-theme="light"] .tab[data-active="true"] {
+  color: var(--neutral-900) !important;
+  background: var(--neutral-100) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06) !important;
+  outline: 1px solid rgba(0,0,0,.05) !important;
+}
+
+/* =========
+   Base reset
+   ========= */
+@layer base {
+  html, body { height: 100%; background: var(--surface); color: var(--neutral-900); }
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+}
+
+/* ======================
+   Reusable widget helpers
+   ====================== */
+@utility chat-panel   { @apply w-[384px] h-[600px] flex flex-col overflow-hidden rounded-[18px] bg-white border border-black/5 shadow-[var(--elev-3)]; }
+@utility chat-header  { @apply flex items-center justify-between px-5 py-3.5; }
+@utility chat-content { @apply flex-1 overflow-y-auto; }
+
+@utility card    { @apply rounded-[16px] bg-white border border-black/5 shadow-[var(--elev-2)]; }
+@utility divider { @apply h-px bg-black/10; }
+@utility pill    { @apply rounded-full px-4 py-2; }
+
+@utility icon-btn { @apply inline-flex items-center justify-center size-9 rounded-full hover:bg-black/5; }
+
+@utility tab {
+  @apply inline-flex items-center gap-1 px-3.5 py-2.5 text-[13px] leading-[18px] rounded-md
+         text-[color:var(--neutral-600)] hover:bg-black/5;
+}
+
+/* Brand buttons */
+@layer utilities {
+  .btn-brand {
+    background: var(--brand-500);
+    color: #fff;
+    box-shadow: var(--brand-glow);
+    border-radius: 18px;
+    padding: 0.5rem 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-brand:hover { filter: brightness(0.95); }
+
+  .btn-ghost-white {
+    border-radius: 18px;
+    background: color-mix(in oklab, white 12%, transparent);
+    color: #fff;
+    padding: 0.5rem 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-ghost-white:hover { background: color-mix(in oklab, white 20%, transparent); }
+}
+
+/* =========================================
+   Fix black fills: suggestions + bottom-nav
+   ========================================= */
+
+/* Suggestion rows in Home */
+[data-theme="light"] .suggestion-item {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid rgba(0,0,0,.06) !important;
+  box-shadow: 0 4px 14px rgba(16,24,40,.08) !important;
+}
+
+/* Bottom nav icon tiles */
+[data-theme="light"] .bottom-tile {
+  background: transparent !important;
+  color: #4b5563 !important;
+  border-color: #e5e7eb !important;
+}
+[data-theme="light"] .bottom-tile[data-active="true"] {
+  color: #111827 !important;
+  border-color: #111827 !important;
+  background: transparent !important;
+}
+
+/* ===================================
+   Hide scrollbar but keep scrolling
+   =================================== */
+.scroll-invisible { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.scroll-invisible::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+
+/* Scrollbar polish (kept for other containers if needed) */
+@layer base {
+  * { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+}
